@@ -26,7 +26,7 @@ def hermes_env(tmp_path, monkeypatch):
     (home / "scripts").mkdir()
     (home / "cron").mkdir()
 
-    monkeypatch.setenv("HERMES_HOME", str(home))
+    monkeypatch.setenv("CONTEXTMESH_HOME", str(home))
 
     # Reload modules that cache get_hermes_home() at import time.
     import importlib

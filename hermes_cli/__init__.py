@@ -1,14 +1,14 @@
 """
-Hermes CLI - Unified command-line interface for Hermes Agent.
+ContextMesh CLI - Unified command-line interface.
 
 Provides subcommands for:
-- hermes chat          - Interactive chat (same as ./hermes)
-- hermes gateway       - Run gateway in foreground
-- hermes gateway start - Start gateway service
-- hermes gateway stop  - Stop gateway service
-- hermes setup         - Interactive setup wizard
-- hermes status        - Show status of all components
-- hermes cron          - Manage cron jobs
+- contextmesh chat          - Interactive chat (same as ./contextmesh)
+- contextmesh gateway       - Run gateway in foreground
+- contextmesh gateway start - Start gateway service
+- contextmesh gateway stop  - Stop gateway service
+- contextmesh setup         - Interactive setup wizard
+- contextmesh status        - Show status of all components
+- contextmesh cron          - Manage cron jobs
 """
 
 import os

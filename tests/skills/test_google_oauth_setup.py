@@ -277,39 +277,39 @@ class TestHermesConstantsFallback:
 
     def test_fallback_uses_hermes_home_env_var(self, monkeypatch, tmp_path):
         """When hermes_constants is missing, HERMES_HOME comes from env var."""
-        monkeypatch.setenv("HERMES_HOME", str(tmp_path / "custom-hermes"))
+        monkeypatch.setenv("CONTEXTMESH_HOME", str(tmp_path / "custom-hermes"))
         module = self._load_helper(monkeypatch)
         assert module.get_hermes_home() == tmp_path / "custom-hermes"
 
     def test_fallback_defaults_to_dot_hermes(self, monkeypatch):
-        """When hermes_constants is missing and HERMES_HOME unset, default to ~/.hermes."""
-        monkeypatch.delenv("HERMES_HOME", raising=False)
+        """When hermes_constants is missing and HERMES_HOME unset, default to ~/.contextmesh."""
+        monkeypatch.delenv("CONTEXTMESH_HOME", raising=False)
         module = self._load_helper(monkeypatch)
-        assert module.get_hermes_home() == Path.home() / ".hermes"
+        assert module.get_hermes_home() == Path.home() / ".contextmesh"
 
     def test_fallback_ignores_empty_hermes_home(self, monkeypatch):
         """Empty/whitespace HERMES_HOME is treated as unset."""
-        monkeypatch.setenv("HERMES_HOME", "  ")
+        monkeypatch.setenv("CONTEXTMESH_HOME", "  ")
         module = self._load_helper(monkeypatch)
-        assert module.get_hermes_home() == Path.home() / ".hermes"
+        assert module.get_hermes_home() == Path.home() / ".contextmesh"
 
     def test_fallback_display_hermes_home_shortens_path(self, monkeypatch):
         """Fallback display_hermes_home() uses ~/ shorthand like the real one."""
-        monkeypatch.delenv("HERMES_HOME", raising=False)
+        monkeypatch.delenv("CONTEXTMESH_HOME", raising=False)
         module = self._load_helper(monkeypatch)
-        assert module.display_hermes_home() == "~/.hermes"
+        assert module.display_hermes_home() == "~/.contextmesh"
 
     def test_fallback_display_hermes_home_profile_path(self, monkeypatch):
         """Fallback display_hermes_home() handles profile paths under ~/."""
-        monkeypatch.setenv("HERMES_HOME", str(Path.home() / ".hermes/profiles/coder"))
+        monkeypatch.setenv("CONTEXTMESH_HOME", str(Path.home() / ".contextmesh/profiles/coder"))
         module = self._load_helper(monkeypatch)
-        assert module.display_hermes_home() == "~/.hermes/profiles/coder"
+        assert module.display_hermes_home() == "~/.contextmesh/profiles/coder"
 
     def test_fallback_display_hermes_home_custom_path(self, monkeypatch):
         """Fallback display_hermes_home() returns full path for non-home locations."""
-        monkeypatch.setenv("HERMES_HOME", "/opt/hermes-custom")
+        monkeypatch.setenv("CONTEXTMESH_HOME", "/opt/contextmesh-custom")
         module = self._load_helper(monkeypatch)
-        assert module.display_hermes_home() == "/opt/hermes-custom"
+        assert module.display_hermes_home() == "/opt/contextmesh-custom"
 
     def test_delegates_to_hermes_constants_when_available(self):
         """When hermes_constants IS importable, _hermes_home delegates to it."""

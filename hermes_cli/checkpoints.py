@@ -1,20 +1,20 @@
 """`hermes checkpoints` CLI subcommand.
 
 Gives users direct visibility and control over the filesystem checkpoint
-store at ``~/.hermes/checkpoints/``.  Actions:
+store at ``~/.contextmesh/checkpoints/``.  Actions:
 
-    hermes checkpoints               # same as `status`
-    hermes checkpoints status        # total size, project count, breakdown
-    hermes checkpoints list          # per-project checkpoint counts + workdir
-    hermes checkpoints prune [opts]  # force a sweep (ignores the 24h marker)
-    hermes checkpoints clear [-f]    # nuke the entire base (asks first)
-    hermes checkpoints clear-legacy  # delete just the legacy-* archives
+    contextmesh checkpoints               # same as `status`
+    contextmesh checkpoints status        # total size, project count, breakdown
+    contextmesh checkpoints list          # per-project checkpoint counts + workdir
+    contextmesh checkpoints prune [opts]  # force a sweep (ignores the 24h marker)
+    contextmesh checkpoints clear [-f]    # nuke the entire base (asks first)
+    contextmesh checkpoints clear-legacy  # delete just the legacy-* archives
 
 Examples::
 
-    hermes checkpoints
-    hermes checkpoints prune --retention-days 3 --max-size-mb 200
-    hermes checkpoints clear -f
+    contextmesh checkpoints
+    contextmesh checkpoints prune --retention-days 3 --max-size-mb 200
+    contextmesh checkpoints clear -f
 
 None of these require the agent to be running.  Safe to call any time.
 """

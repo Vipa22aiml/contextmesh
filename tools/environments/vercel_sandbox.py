@@ -339,9 +339,9 @@ class VercelSandboxEnvironment(BaseEnvironment):
         self._remote_home = self._detect_remote_home()
 
         if self._remote_home == "/":
-            container_base = "/.hermes"
+            container_base = "/.contextmesh"
         else:
-            container_base = f"{self._remote_home.rstrip('/')}/.hermes"
+            container_base = f"{self._remote_home.rstrip('/')}/.contextmesh"
         self._sync_manager = FileSyncManager(
             get_files_fn=lambda: iter_sync_files(container_base),
             upload_fn=self._vercel_upload,
@@ -545,12 +545,12 @@ class VercelSandboxEnvironment(BaseEnvironment):
 
     def _vercel_bulk_download(self, dest_tar_path: Path) -> None:
         remote_hermes = (
-            "/.hermes"
+            "/.contextmesh"
             if self._remote_home == "/"
-            else f"{self._remote_home.rstrip('/')}/.hermes"
+            else f"{self._remote_home.rstrip('/')}/.contextmesh"
         )
         archive_member = remote_hermes.lstrip("/")
-        remote_tar = f"/tmp/.hermes_sync.{os.getpid()}.tar"
+        remote_tar = f"/tmp/.contextmesh_sync.{os.getpid()}.tar"
         sandbox = self._sandbox
         if sandbox is None:
             raise RuntimeError("Vercel sandbox is not attached")

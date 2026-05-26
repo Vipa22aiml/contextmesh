@@ -1,7 +1,7 @@
 """Regression tests for _apply_profile_override HERMES_HOME guard (issue #22502).
 
-When HERMES_HOME is set to the hermes root (e.g. systemd hardcodes
-HERMES_HOME=/root/.hermes), _apply_profile_override must still read
+When HERMES_HOME is set to the contextmesh root (e.g. systemd hardcodes
+HERMES_HOME=/root/.contextmesh), _apply_profile_override must still read
 active_profile and update HERMES_HOME to the profile directory.
 
 When HERMES_HOME is already a profile directory (.../profiles/<name>),
@@ -24,7 +24,7 @@ def _run_apply_profile_override(
 ):
     """Run _apply_profile_override in isolation.
 
-    Returns the value of os.environ["HERMES_HOME"] after the call,
+    Returns the value of os.environ["CONTEXTMESH_HOME"] after the call,
     or None if unset.
     """
     hermes_root = tmp_path / ".hermes"
@@ -38,22 +38,22 @@ def _run_apply_profile_override(
 
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     if hermes_home is not None:
-        monkeypatch.setenv("HERMES_HOME", hermes_home)
+        monkeypatch.setenv("CONTEXTMESH_HOME", hermes_home)
     else:
-        monkeypatch.delenv("HERMES_HOME", raising=False)
+        monkeypatch.delenv("CONTEXTMESH_HOME", raising=False)
 
     monkeypatch.setattr(sys, "argv", argv or ["hermes", "gateway", "start"])
 
     from hermes_cli.main import _apply_profile_override
     _apply_profile_override()
 
-    return os.environ.get("HERMES_HOME")
+    return os.environ.get("CONTEXTMESH_HOME")
 
 
 class TestApplyProfileOverrideHermesHomeGuard:
     """Regression guard for issue #22502.
 
-    Verifies that HERMES_HOME pointing to the hermes root does NOT suppress
+    Verifies that HERMES_HOME pointing to the contextmesh root does NOT suppress
     the active_profile check, while HERMES_HOME already pointing to a
     profile directory IS trusted as-is.
     """
@@ -64,8 +64,8 @@ class TestApplyProfileOverrideHermesHomeGuard:
         """HERMES_HOME=/root/.hermes + active_profile=coder must redirect
         HERMES_HOME to .../profiles/coder.
 
-        Bug scenario from #22502: systemd sets HERMES_HOME to the hermes root
-        and the user switches to a profile via `hermes profile use`.
+        Bug scenario from #22502: systemd sets HERMES_HOME to the contextmesh root
+        and the user switches to a profile via `contextmesh profile use`.
         Before the fix, the guard returned early and active_profile was ignored.
         """
         hermes_root = tmp_path / ".hermes"
@@ -101,13 +101,13 @@ class TestApplyProfileOverrideHermesHomeGuard:
         (hermes_root / "active_profile").write_text("other")
 
         monkeypatch.setattr(Path, "home", lambda: tmp_path)
-        monkeypatch.setenv("HERMES_HOME", str(profile_dir))
+        monkeypatch.setenv("CONTEXTMESH_HOME", str(profile_dir))
         monkeypatch.setattr(sys, "argv", ["hermes", "gateway", "start"])
 
         from hermes_cli.main import _apply_profile_override
         _apply_profile_override()
 
-        assert os.environ.get("HERMES_HOME") == str(profile_dir), (
+        assert os.environ.get("CONTEXTMESH_HOME") == str(profile_dir), (
             "HERMES_HOME must remain unchanged when already pointing to a profile dir"
         )
 
@@ -131,11 +131,11 @@ class TestApplyProfileOverrideHermesHomeGuard:
         hermes_root.mkdir(parents=True, exist_ok=True)
 
         monkeypatch.setattr(Path, "home", lambda: tmp_path)
-        monkeypatch.delenv("HERMES_HOME", raising=False)
+        monkeypatch.delenv("CONTEXTMESH_HOME", raising=False)
         monkeypatch.setattr(sys, "argv", ["hermes", "gateway", "start"])
         (hermes_root / "active_profile").write_text("default")
 
         from hermes_cli.main import _apply_profile_override
         _apply_profile_override()
 
-        assert os.environ.get("HERMES_HOME") is None
+        assert os.environ.get("CONTEXTMESH_HOME") is None

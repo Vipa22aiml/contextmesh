@@ -82,7 +82,7 @@ def test_dockerfile_entrypoint_routes_through_the_init(dockerfile_text):
 
     Installing tini is only half the fix — the container must actually run
     with tini as PID 1.  If the ENTRYPOINT executes the shell script
-    directly, the shell becomes PID 1 and will ``exec`` into hermes,
+    directly, the shell becomes PID 1 and will ``exec`` into contextmesh,
     which then runs as PID 1 without any zombie reaping.
     """
     # Find the last uncommented ENTRYPOINT line — Docker honours the final one.

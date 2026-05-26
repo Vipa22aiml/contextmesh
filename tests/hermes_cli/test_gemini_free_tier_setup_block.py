@@ -13,7 +13,7 @@ def config_home(tmp_path, monkeypatch):
     home.mkdir()
     (home / "config.yaml").write_text("model: some-old-model\n")
     (home / ".env").write_text("")
-    monkeypatch.setenv("HERMES_HOME", str(home))
+    monkeypatch.setenv("CONTEXTMESH_HOME", str(home))
     # Clear any ambient env that could alter provider resolution
     for var in (
         "HERMES_MODEL",

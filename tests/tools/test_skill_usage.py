@@ -9,7 +9,7 @@ import pytest
 
 
 def _bump_view_many(hermes_home: str, skill_name: str, iterations: int) -> None:
-    os.environ["HERMES_HOME"] = hermes_home
+    os.environ["CONTEXTMESH_HOME"] = hermes_home
     from tools.skill_usage import bump_view
 
     for _ in range(iterations):
@@ -23,7 +23,7 @@ def skills_home(tmp_path, monkeypatch):
     home.mkdir()
     (home / "skills").mkdir()
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
-    monkeypatch.setenv("HERMES_HOME", str(home))
+    monkeypatch.setenv("CONTEXTMESH_HOME", str(home))
     # Force skill_usage module to re-resolve paths per test
     import importlib
     import tools.skill_usage as mod

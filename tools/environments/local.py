@@ -178,7 +178,7 @@ def _inject_context_hermes_home(env: dict) -> None:
 
         value = get_hermes_home_override()
         if value:
-            env["HERMES_HOME"] = value
+            env["CONTEXTMESH_HOME"] = value
     except Exception:
         pass
 
@@ -263,7 +263,7 @@ def _find_bash() -> str:
             return candidate
 
     raise RuntimeError(
-        "Git Bash not found. Hermes Agent requires Git for Windows on Windows.\n"
+        "Git Bash not found. ContextMesh requires Git for Windows on Windows.\n"
         "Install it from: https://git-scm.com/download/win\n"
         "Or set HERMES_GIT_BASH_PATH to your bash.exe location."
     )

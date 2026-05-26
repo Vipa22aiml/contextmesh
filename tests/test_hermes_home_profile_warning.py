@@ -4,7 +4,7 @@ Regression test for https://github.com/NousResearch/hermes-agent/issues/18594.
 
 When HERMES_HOME is unset but an active_profile file indicates a non-default
 profile is active, get_hermes_home() should:
-  1. STILL return ~/.hermes (raising would brick 30+ module-level callers)
+  1. STILL return ~/.contextmesh (raising would brick 30+ module-level callers)
   2. Emit a loud one-shot warning to stderr so operators can diagnose
      cross-profile data contamination after the fact.
 
@@ -25,7 +25,7 @@ def fresh_constants(monkeypatch, tmp_path):
     import hermes_constants
     importlib.reload(hermes_constants)
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
-    monkeypatch.delenv("HERMES_HOME", raising=False)
+    monkeypatch.delenv("CONTEXTMESH_HOME", raising=False)
     return hermes_constants
 
 
@@ -33,7 +33,7 @@ class TestGetHermesHomeProfileWarning:
     def test_classic_mode_no_active_profile_no_warning(
         self, fresh_constants, tmp_path, capsys
     ):
-        """Classic mode: no active_profile file → silent, returns ~/.hermes."""
+        """Classic mode: no active_profile file → silent, returns ~/.contextmesh."""
         result = fresh_constants.get_hermes_home()
         assert result == tmp_path / ".hermes"
         assert "HERMES_HOME fallback" not in capsys.readouterr().err
@@ -41,7 +41,7 @@ class TestGetHermesHomeProfileWarning:
     def test_default_active_profile_no_warning(
         self, fresh_constants, tmp_path, capsys
     ):
-        """active_profile=default → still no warning, returns ~/.hermes."""
+        """active_profile=default → still no warning, returns ~/.contextmesh."""
         hermes_dir = tmp_path / ".hermes"
         hermes_dir.mkdir()
         (hermes_dir / "active_profile").write_text("default\n")
@@ -80,7 +80,7 @@ class TestGetHermesHomeProfileWarning:
         profile_dir = tmp_path / ".hermes" / "profiles" / "coder"
         profile_dir.mkdir(parents=True)
         (tmp_path / ".hermes" / "active_profile").write_text("coder\n")
-        monkeypatch.setenv("HERMES_HOME", str(profile_dir))
+        monkeypatch.setenv("CONTEXTMESH_HOME", str(profile_dir))
 
         result = fresh_constants.get_hermes_home()
 

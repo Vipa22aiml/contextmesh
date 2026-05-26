@@ -31,7 +31,7 @@ def hermes_home(tmp_path, monkeypatch):
     home = tmp_path / ".hermes"
     home.mkdir()
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
-    monkeypatch.setenv("HERMES_HOME", str(home))
+    monkeypatch.setenv("CONTEXTMESH_HOME", str(home))
 
     # Bust the goal module's DB cache so it re-resolves HERMES_HOME each test.
     from hermes_cli import goals

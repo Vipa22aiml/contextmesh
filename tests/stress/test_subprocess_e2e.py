@@ -31,7 +31,7 @@ def make_spawn_fn(home: str):
         log_path = os.path.join(home, f"worker_{task.id}.log")
         env = {
             **os.environ,
-            "HERMES_HOME": home,
+            "CONTEXTMESH_HOME": home,
             "HOME": home,
             "PYTHONPATH": WT,
             "HERMES_KANBAN_TASK": task.id,
@@ -54,12 +54,12 @@ def make_spawn_fn(home: str):
 
 def main():
     home = tempfile.mkdtemp(prefix="hermes_e2e_")
-    os.environ["HERMES_HOME"] = home
+    os.environ["CONTEXTMESH_HOME"] = home
     os.environ["HOME"] = home
     sys.path.insert(0, WT)
     from hermes_cli import kanban_db as kb
 
-    # Point the `hermes` CLI child processes will run at the worktree
+    # Point the `contextmesh` CLI child processes will run at the worktree
     # hermes_cli.main. We do this by putting a shim on PATH.
     shim_dir = os.path.join(home, "bin")
     os.makedirs(shim_dir, exist_ok=True)

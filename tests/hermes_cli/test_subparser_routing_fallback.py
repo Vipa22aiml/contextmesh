@@ -17,7 +17,7 @@ import pytest
 
 
 def _build_parser():
-    """Build a minimal replica of the hermes top-level parser."""
+    """Build a minimal replica of the contextmesh top-level parser."""
     parser = argparse.ArgumentParser(prog="hermes")
     parser.add_argument("--version", "-V", action="store_true")
     parser.add_argument("--resume", "-r", metavar="SESSION", default=None)

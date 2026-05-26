@@ -37,7 +37,7 @@ def resolve_active_host() -> str:
 
     Resolution order:
       1. HERMES_HONCHO_HOST env var (explicit override)
-      2. Active profile name via profiles system -> ``hermes.<profile>``
+      2. Active profile name via profiles system -> ``contextmesh.<profile>``
       3. Fallback: ``"hermes"`` (default profile)
     """
     explicit = os.environ.get("HERMES_HONCHO_HOST", "").strip()
@@ -64,7 +64,7 @@ def resolve_config_path() -> Path:
 
     Resolution order:
       1. $HERMES_HOME/honcho.json      (profile-local, if it exists)
-      2. ~/.hermes/honcho.json          (default profile — shared host blocks live here)
+      2. ~/.contextmesh/honcho.json          (default profile — shared host blocks live here)
       3. ~/.honcho/config.json          (global, cross-app interop)
 
     Returns the global path if none exist (for first-time setup writes).
@@ -684,14 +684,14 @@ def get_honcho_client(config: HonchoClientConfig | None = None) -> Honcho:
         raise ValueError(
             "Honcho API key not found. "
             "Get your API key at https://app.honcho.dev, "
-            "then run 'hermes honcho setup' or set HONCHO_API_KEY. "
+            "then run 'contextmesh honcho setup' or set HONCHO_API_KEY. "
             "For local instances, set HONCHO_BASE_URL instead."
         )
 
     # Lazy-install the honcho SDK on demand. ensure() honors
     # security.allow_lazy_installs (default true). On failure we surface
     # the original ImportError-shape message so existing callers still get
-    # the "go run hermes honcho setup" hint they used to.
+    # the "go run contextmesh honcho setup" hint they used to.
     try:
         from tools.lazy_deps import FeatureUnavailable, ensure as _lazy_ensure
         _lazy_ensure("memory.honcho", prompt=False)
@@ -709,7 +709,7 @@ def get_honcho_client(config: HonchoClientConfig | None = None) -> Honcho:
         raise ImportError(
             "honcho-ai is required for Honcho integration. "
             "Install it with: pip install honcho-ai  "
-            "(or run `hermes honcho setup` to configure)."
+            "(or run `contextmesh honcho setup` to configure)."
         )
 
     # Allow config.yaml honcho.base_url to override the SDK's environment

@@ -9,7 +9,7 @@ from toolsets import resolve_toolset, get_toolset, validate_toolset
 
 
 class TestHermesApiServerToolset:
-    """Tests for the hermes-api-server toolset definition."""
+    """Tests for the contextmesh-api-server toolset definition."""
 
     def test_toolset_exists(self):
         ts = get_toolset("hermes-api-server")

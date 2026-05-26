@@ -298,7 +298,7 @@ class SlackAdapter(BasePlatformAdapter):
       - DMs and channel messages (mention-gated in channels)
       - Thread support
       - File/image/audio attachments
-      - Slash commands (/hermes)
+      - Slash commands (/contextmesh)
       - Typing indicators (not natively supported by Slack bots)
     """
 

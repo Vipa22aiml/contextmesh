@@ -17,7 +17,7 @@ def isolated_home(tmp_path, monkeypatch):
     home = tmp_path / ".hermes"
     home.mkdir()
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
-    monkeypatch.setenv("HERMES_HOME", str(home))
+    monkeypatch.setenv("CONTEXTMESH_HOME", str(home))
 
     # Force a fresh catalog module state for each test.
     import importlib
@@ -303,7 +303,7 @@ class TestIntegrationWithModelsModule:
         try:
             from hermes_cli.model_switch import list_picker_providers
 
-            active_home = Path(os.environ["HERMES_HOME"])
+            active_home = Path(os.environ["CONTEXTMESH_HOME"])
             (active_home / "auth.json").write_text(
                 json.dumps(
                     {

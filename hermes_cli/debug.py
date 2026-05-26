@@ -1,12 +1,12 @@
-"""``hermes debug`` debug tools for Hermes Agent.
+"""``hermes debug`` debug tools for ContextMesh.
 
 Currently supports:
-    hermes debug share    Upload debug report (system info + logs) to a
+    contextmesh debug share    Upload debug report (system info + logs) to a
                           paste service and print a shareable URL.
                           By default, log content is run through
                           ``agent.redact.redact_sensitive_text`` with
                           ``force=True`` before upload so credentials in
-                          ``~/.hermes/logs/*.log`` are not leaked into
+                          ``~/.contextmesh/logs/*.log`` are not leaked into
                           the public paste service. Pass ``--no-redact``
                           to disable.
 """
@@ -57,7 +57,7 @@ _AUTO_DELETE_SECONDS = 21600
 # ---------------------------------------------------------------------------
 
 def _pending_file() -> Path:
-    """Path to ``~/.hermes/pastes/pending.json``.
+    """Path to ``~/.contextmesh/pastes/pending.json``.
 
     Each entry: ``{"url": "...", "expire_at": <unix_ts>}``.  Scheduled
     DELETEs used to be handled by spawning a detached Python process per
@@ -244,7 +244,7 @@ def _schedule_auto_delete(urls: list[str], delay_seconds: int = _AUTO_DELETE_SEC
     every ``hermes debug share`` invocation added ~20 MB of resident Python
     interpreters that never exited until the sleep completed.
 
-    The replacement is stateless: we append to ``~/.hermes/pastes/pending.json``
+    The replacement is stateless: we append to ``~/.contextmesh/pastes/pending.json``
     and the gateway's cron ticker sweeps expired entries once per hour.
     ``hermes debug share`` also runs an opportunistic sweep as a fallback
     for CLI-only users.  If neither runs again, paste.rs's own retention
@@ -257,7 +257,7 @@ def _delete_hint(url: str) -> str:
     """Return a one-liner delete command for the given paste URL."""
     paste_id = _extract_paste_id(url)
     if paste_id:
-        return f"hermes debug delete {url}"
+        return f"contextmesh debug delete {url}"
     # dpaste.com — no API delete, expires on its own.
     return "(auto-expires per dpaste.com policy)"
 
@@ -604,7 +604,7 @@ def run_debug_share(args):
 
     if redact:
         logger.info(
-            "hermes debug share: applied force-mode redaction to log snapshots before upload"
+            "contextmesh debug share: applied force-mode redaction to log snapshots before upload"
         )
 
     report = collect_debug_report(
@@ -695,7 +695,7 @@ def run_debug_delete(args):
     urls = getattr(args, "urls", [])
     if not urls:
         print("Usage: hermes debug delete <url> [<url> ...]")
-        print("  Deletes paste.rs pastes uploaded by 'hermes debug share'.")
+        print("  Deletes paste.rs pastes uploaded by 'contextmesh debug share'.")
         return
 
     for url in urls:

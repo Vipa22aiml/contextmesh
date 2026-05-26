@@ -1,4 +1,4 @@
-"""Tests that `hermes model` always shows the model selection menu for custom
+"""Tests that `contextmesh model` always shows the model selection menu for custom
 providers, even when a model is already saved.
 
 Regression test for the bug where _model_flow_named_custom() returned
@@ -21,7 +21,7 @@ def config_home(tmp_path, monkeypatch):
     config_yaml.write_text("model: old-model\ncustom_providers: []\n")
     env_file = home / ".env"
     env_file.write_text("")
-    monkeypatch.setenv("HERMES_HOME", str(home))
+    monkeypatch.setenv("CONTEXTMESH_HOME", str(home))
     monkeypatch.delenv("HERMES_MODEL", raising=False)
     monkeypatch.delenv("LLM_MODEL", raising=False)
     monkeypatch.delenv("HERMES_INFERENCE_PROVIDER", raising=False)
@@ -330,7 +330,7 @@ class TestCustomProviderModelSwitch:
     def test_bare_custom_current_provider_matches_env_base_url_before_first_fallback(
         self, config_home, monkeypatch
     ):
-        """`hermes model` must mark the custom provider matching model.base_url
+        """`contextmesh model` must mark the custom provider matching model.base_url
         as current instead of falling back to the first saved custom provider.
 
         Regression: with ``model.provider: custom`` and multiple

@@ -200,7 +200,7 @@ def apply(
         try:
             from hermes_cli.codex_runtime_plugin_migration import migrate
             mig_report = migrate(config)
-            # Tools/MCP servers (excluding the hermes-tools callback,
+            # Tools/MCP servers (excluding the contextmesh-tools callback,
             # which is internal plumbing — surface separately).
             user_servers = [
                 s for s in mig_report.migrated if s != "hermes-tools"

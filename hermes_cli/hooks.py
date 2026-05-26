@@ -1,14 +1,14 @@
-"""hermes hooks — inspect and manage shell-script hooks.
+"""contextmesh hooks — inspect and manage shell-script hooks.
 
 Usage::
 
-    hermes hooks list
-    hermes hooks test <event> [--for-tool X] [--payload-file F]
-    hermes hooks revoke <command>
-    hermes hooks doctor
+    contextmesh hooks list
+    contextmesh hooks test <event> [--for-tool X] [--payload-file F]
+    contextmesh hooks revoke <command>
+    contextmesh hooks doctor
 
-Consent records live under ``~/.hermes/shell-hooks-allowlist.json`` and
-hook definitions come from the ``hooks:`` block in ``~/.hermes/config.yaml``
+Consent records live under ``~/.contextmesh/shell-hooks-allowlist.json`` and
+hook definitions come from the ``hooks:`` block in ``~/.contextmesh/config.yaml``
 (the same config read by the CLI / gateway at startup).
 
 This module is a thin CLI shell over :mod:`agent.shell_hooks`; every
@@ -29,7 +29,7 @@ def hooks_command(args) -> None:
 
     if not sub:
         print("Usage: hermes hooks {list|test|revoke|doctor}")
-        print("Run 'hermes hooks --help' for details.")
+        print("Run 'contextmesh hooks --help' for details.")
         return
 
     if sub in {"list", "ls"}:
@@ -55,7 +55,7 @@ def _cmd_list(_args) -> None:
     specs = shell_hooks.iter_configured_hooks(load_config())
 
     if not specs:
-        print("No shell hooks configured in ~/.hermes/config.yaml.")
+        print("No shell hooks configured in ~/.contextmesh/config.yaml.")
         print("See `hermes hooks --help` or")
         print("    website/docs/user-guide/features/hooks.md")
         print("for the config schema and worked examples.")

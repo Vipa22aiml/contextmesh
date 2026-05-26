@@ -42,7 +42,7 @@ def profile_env(tmp_path, monkeypatch):
     global_root.mkdir()
     profile_dir = global_root / "profiles" / "coder"
     profile_dir.mkdir(parents=True)
-    monkeypatch.setenv("HERMES_HOME", str(profile_dir))
+    monkeypatch.setenv("CONTEXTMESH_HOME", str(profile_dir))
     return {"global": global_root, "profile": profile_dir}
 
 
@@ -294,7 +294,7 @@ def test_classic_mode_does_not_double_read_same_file(tmp_path, monkeypatch):
     monkeypatch.setattr(Path, "home", lambda: fake_home)
     hermes_home = tmp_path / "classic"
     hermes_home.mkdir()
-    monkeypatch.setenv("HERMES_HOME", str(hermes_home))
+    monkeypatch.setenv("CONTEXTMESH_HOME", str(hermes_home))
 
     _write(hermes_home / "auth.json", _make_auth_store(pool={
         "openrouter": [{
@@ -310,7 +310,7 @@ def test_classic_mode_does_not_double_read_same_file(tmp_path, monkeypatch):
     from hermes_cli.auth import read_credential_pool, _global_auth_file_path
 
     # Classic mode: HERMES_HOME is set to a custom path that is NOT under
-    # ~/.hermes/profiles/ — get_default_hermes_root() returns HERMES_HOME
+    # ~/.contextmesh/profiles/ — get_default_hermes_root() returns HERMES_HOME
     # itself, so the profile root and global root are the same directory,
     # and the helper correctly returns None (no fallback).
     assert _global_auth_file_path() is None
